@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Орех · Лапина · Железное дерево — дендрология</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,800;1,500&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--a:#ff8a3d;--bg:#0b0716;--tx:#f4ecff;--mu:#a99cc4}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,#2a1250 0%,#120a24 55%,#07040f 100%);color:var(--tx);font-family:Inter,'Helvetica Neue',Arial,sans-serif}
+#cv{position:fixed;inset:0;width:100%;height:100%;transition:opacity 1s}
+body.dim #cv{opacity:.22}
+.vig{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(7,4,15,.82) 0%,rgba(7,4,15,.45) 38%,transparent 62%)}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;width:min(54vw,780px);opacity:0;transform:translateX(40px);pointer-events:none;transition:opacity .7s,transform .7s}
+.s.full{width:100%}
+.s.on{opacity:1;transform:none;pointer-events:auto}
+.s.on>*{animation:up .9s both}
+.s.on>*:nth-child(2){animation-delay:.1s}.s.on>*:nth-child(3){animation-delay:.2s}.s.on>*:nth-child(4){animation-delay:.3s}.s.on>*:nth-child(5){animation-delay:.4s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.k{font:600 clamp(11px,.85vw,14px)/1.4 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin-bottom:2.2vh}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:800;line-height:1;letter-spacing:-.02em}
+h1{font-size:min(7.4vw,13vh)}h2{font-size:min(5.6vw,10vh);margin-bottom:2.4vh}
+h1 em,h2 em{font-weight:500;color:var(--a)}
+.lead{font-size:clamp(14px,1.2vw,20px);line-height:1.55;color:#e0d6f2;max-width:36em;margin:2.4vh 0 3vh;font-weight:300}
+.lat{font-family:'Playfair Display',serif;font-style:italic;color:var(--mu);font-size:clamp(14px,1.3vw,22px);margin:-1vh 0 2vh}
+dl.f{display:grid;grid-template-columns:1fr 1fr;gap:1.6vh 2vw}
+dl.f div{border-left:2px solid var(--a);padding:.2vh 0 .2vh 1vw;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent)}
+dt{font:600 clamp(10px,.75vw,12px) 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a);margin-bottom:.5vh}
+dd{font-size:clamp(12px,.95vw,16px);line-height:1.45;color:#ece4fa;font-weight:300}
+.cards{position:absolute;left:6vw;right:6vw;bottom:10vh;display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+.cards div{border-top:3px solid var(--c);padding-top:1.4vh}
+.cards b{font:800 clamp(18px,2vw,32px) 'Playfair Display',serif;display:block}
+.cards i{font:italic clamp(12px,1vw,16px) 'Playfair Display',serif;color:var(--mu)}
+.cards p{font-size:clamp(12px,.95vw,15px);line-height:1.5;margin-top:.8vh;color:#e0d6f2;font-weight:300}
+table{border-collapse:collapse;width:100%;font-size:clamp(12px,1vw,17px);margin-top:1vh}
+th{font:600 clamp(11px,.85vw,14px) 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left;padding:1.4vh 1vw;border-bottom:2px solid var(--a)}
+td{padding:1.5vh 1vw;border-bottom:1px solid rgba(255,255,255,.14);line-height:1.4;font-weight:300}
+td:first-child{font:600 clamp(10px,.8vw,13px) 'JetBrains Mono',monospace;color:var(--a);text-transform:uppercase;letter-spacing:.1em}
+.bar{display:grid;grid-template-columns:7em 1fr 5em;align-items:center;gap:1vw;margin:1.2vh 0;font-size:clamp(12px,1vw,16px)}
+.bar span{height:1.8vh;background:var(--c);transform-origin:left;animation:grow 1.4s .3s both cubic-bezier(.2,.8,.2,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.note{font:400 clamp(10px,.75vw,12px) 'JetBrains Mono',monospace;color:var(--mu);margin-top:2vh}
+#nav{position:fixed;left:6vw;right:6vw;bottom:3.2vh;display:flex;justify-content:space-between;align-items:center;font:400 12px 'JetBrains Mono',monospace;color:var(--mu);z-index:5}
+#dots{display:flex;gap:10px}#dots b{width:26px;height:3px;background:rgba(255,255,255,.22);cursor:pointer;transition:.4s}#dots b.on{background:var(--a);width:54px}
+@media(max-width:800px){.s{width:100%;padding:0 7vw}.vig{background:rgba(7,4,15,.7)}dl.f{grid-template-columns:1fr}.cards{display:none}h1{font-size:13vw}h2{font-size:10vw}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas><div class="vig"></div>
+<main id="deck"></main>
+<div id="nav"><span id="cnt"></span><div id="dots"></div><span>← → · F — полный экран</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- СЛАЙДЫ ---------- */
+const F=a=>'<dl class="f">'+a.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')+'</dl>';
+// c:[x модели, сдвиг вправо, дистанция камеры, y]
+const D=[
+{c:[0,3.4,10,0],a:'#ff8a3d',h:`<p class="k">Дендрология · семейства Ореховые и Гамамелисовые</p><h1>Орех<br>Лапина<br><em>Железное дерево</em></h1><p class="lead">Три реликта третичной флоры Кавказа и Гиркана: от строения побега и цветка — до плотности древесины.</p>`},
+{c:[14,0,27,-1.6],a:'#b78cff',h:`<p class="k">00 · Обзор</p><h2>Три дерева — <em>одна история</em></h2><p class="lead" style="max-width:30em">Два близких родственника из одного семейства и один «чужак» из другого порядка, который выглядит как ореховый, но устроен иначе.</p>
+<div class="cards"><div style="--c:#ff8a3d"><b>Орех грецкий</b><i>Juglans regia L.</i><p>Ореховые · ценная древесина и плоды</p></div><div style="--c:#c6ff3a"><b>Лапина ясенелистная</b><i>Pterocarya fraxinifolia</i><p>Ореховые · пойменный «крылатый орех»</p></div><div style="--c:#ff3d8b"><b>Парротия персидская</b><i>Parrotia persica</i><p>Гамамелисовые · «железное дерево» Гиркана</p></div></div>`},
+{c:[14,3,25,0],a:'#b78cff',h:`<p class="k">00 · Контекст</p><h2>Убежище <em>третичной флоры</em></h2><p class="lead">Гирканские (Талыш, Эльбурс) и Колхидские леса пережили ледниковые периоды как рефугиумы: здесь сохранились роды, исчезнувшие почти повсюду в Евразии.</p>`+F([['Что объединяет','все три дерева — реликты тёплой и влажной третичной флоры'],['Гиркан','узкая полоса влажных лесов у южного Каспия: Азербайджан и Иран'],['Колхида','влажные леса Причерноморья и Западного Закавказья'],['Охрана','Гирканские леса внесены в список Всемирного наследия ЮНЕСКО']])},
+{c:[0,3.4,9,0],a:'#ff8a3d',h:`<p class="k">01 · Juglandaceae</p><h2>Орех <em>грецкий</em></h2><p class="lat">Juglans regia L.</p><p class="lead">Крупное светолюбивое дерево до 25–30 м с мощной шатровой кроной; в хороших условиях живёт несколько сотен лет.</p>`+F([['Лист','очередной, непарноперистый, 5–9 листочков, цельнокрайный, ароматный'],['Цветки','однодомный, ветроопыляемый: тычиночные серёжки на побегах прошлого года, пестичные — на верхушках молодых'],['Плод','костянковидный орех: зелёный околоплодник растрескивается, косточка — «скорлупа»'],['Сердцевина','камерная, пластинчатая — родовой признак Juglans'],['Древесина','ядровая, полукольцесосудистая; ≈ 650 кг/м³, тёмное ядро'],['Ареал','Балканы – Кавказ – Иран – Средняя Азия; природные очаги в горах Тянь-Шаня и Закавказья']])},
+{c:[0,3.4,7,.3],a:'#ff8a3d',h:`<p class="k">01 · Орех · экология и использование</p><h2>Тепло, свет, <em>глубокая почва</em></h2><p class="lead">Требователен к теплу и плодородным, влажным, но дренированным почвам; поздние заморозки повреждают цветки и молодые побеги.</p>`+F([['Аллелопатия','выделяет юглон — вещество, угнетающее многие растения под кроной'],['Плоды','ядро — масличное и белковое: пищевая и масличная культура'],['Древесина','мебель, шпон, фанера, ружейные ложа; особенно ценны наплывы (капы)'],['Природные леса','Арсланбоб в Киргизии — один из крупнейших ореховых лесов мира']])},
+{c:[14,3.4,11,.2],a:'#c6ff3a',h:`<p class="k">02 · Juglandaceae</p><h2>Лапина <em>ясенелистная</em></h2><p class="lat">Pterocarya fraxinifolia (кавказская)</p><p class="lead">Название от греч. <i>pteron</i> — «крыло» и <i>karyon</i> — «орех». Дерево до 30 м, часто многоствольное, с раскидистой кроной.</p>`+F([['Лист','непарноперистый, 11–21 листочек, мелкопильчатый — похож на ясень'],['Почки','голые, без чешуй, буроватые — главный отличительный признак от ореха'],['Плод','орешки с двумя круглыми крыльями в висячих кистях длиной 20–50 см'],['Сердцевина','камерная, как у ореха'],['Экология','влаголюбива, пойменные леса по рекам, обильная корневая поросль'],['Древесина','лёгкая, мягкая, светлая; ≈ 450 кг/м³. Реликт третичной флоры']])},
+{c:[14,3.4,8.5,-.6],a:'#c6ff3a',h:`<p class="k">02 · Лапина · экология и использование</p><h2>Хозяин <em>речных долин</em></h2><p class="lead">Влаголюбивое дерево пойменных лесов: переносит затопление, быстро растёт и разрастается корневой порослью.</p>`+F([['Местообитание','берега рек и ручьёв, влажные низины Талыша, Колхиды и Эльбурса'],['Роль в лесу','закрепляет берега и наносы корнями, образует густые заросли'],['Декоративность','ценится в парках: широкая крона и висячие кисти плодов'],['Древесина','лёгкая и мягкая, применяется ограниченно: тара, поделки']])},
+{c:[28,3.4,12.5,.6],a:'#ff3d8b',h:`<p class="k">03 · Hamamelidaceae</p><h2>Парротия <em>персидская</em></h2><p class="lat">Parrotia persica · «железное дерево»</p><p class="lead">Эндемик Гирканских лесов (Талыш и Эльбурс). Назван в честь Фридриха Парро — первого, кто поднялся на Арарат в 1829 г.</p>`+F([['Лист','простой, обратнояйцевидный, край волнистый; осенью жёлтый → оранжевый → багряный'],['Цветки','без лепестков, пучки красных тычинок; цветёт зимой – ранней весной до листьев'],['Кора','чешуйчатая, отслаивается пластинками: серо-зелёно-розовый узор'],['Плод','деревянистая двустворчатая коробочка; семена выбрасываются'],['Сердцевина','сплошная — в отличие от камерной у ореховых'],['Древесина','рассеяннососудистая, очень твёрдая, ≈ 850–1000 кг/м³; в воде тонет']])},
+{c:[28,3.4,8,2.1],a:'#ff3d8b',h:`<p class="k">03 · Парротия · экология и охрана</p><h2>Огонь <em>осеннего леса</em></h2><p class="lead">Теневыносливый эндемик Гиркана: растёт в нижнем и среднем поясе гор, нередко образует чистые насаждения.</p>`+F([['Осенью','листва переходит от жёлтого к оранжевому и багряному — один из лучших осенних кустарников и деревьев'],['Зимой','красные пучки тычинок на голых ветвях — раннее цветение'],['Древесина','очень твёрдая и тяжёлая: мелкие изделия, рукоятки, инструмент'],['Охрана','сохраняется в Гирканском национальном парке и других охраняемых территориях']])},
+{c:[14,0,34,0],dim:1,a:'#b78cff',cls:'full',h:`<p class="k">04 · Определительная таблица</p><h2 style="margin-bottom:1vh">Как <em>отличить</em></h2><table><tr><th></th><th>Орех грецкий</th><th>Лапина</th><th>Парротия</th></tr>
+<tr><td>Семейство</td><td>Ореховые</td><td>Ореховые</td><td>Гамамелисовые</td></tr>
+<tr><td>Лист</td><td>непарноперистый, 5–9 листочков</td><td>непарноперистый, 11–21</td><td>простой, волнистый</td></tr>
+<tr><td>Почки</td><td>с чешуями</td><td>голые, без чешуй</td><td>мелкие, с чешуями</td></tr>
+<tr><td>Сердцевина</td><td>камерная</td><td>камерная</td><td>сплошная</td></tr>
+<tr><td>Плод</td><td>костянковидный орех</td><td>крылатый орешек, кисти</td><td>деревянистая коробочка</td></tr>
+<tr><td>Цветение</td><td>весной, серёжки</td><td>весной, длинные серёжки</td><td>зимой, красные тычинки</td></tr>
+<tr><td>Кора</td><td>гладкая серая, с возрастом в трещинах</td><td>глубокие борозды</td><td>отслаивается пластинками</td></tr></table>`},
+{c:[42,3.2,9.5,0],a:'#ffcf5a',h:`<p class="k">05 · Древесина</p><h2>Плотность — <em>разная</em></h2><p class="lead">Три дерева — три крайности: от лёгкой пойменной древесины до материала, который тонет в воде.</p>
+<div class="bar" style="--c:#c6ff3a"><b>Лапина</b><span style="width:45%"></span><i>≈ 450</i></div><div class="bar" style="--c:#ff8a3d"><b>Орех</b><span style="width:65%"></span><i>≈ 650</i></div><div class="bar" style="--c:#ff3d8b"><b>Парротия</b><span style="width:95%"></span><i>≈ 950</i></div>
+<p class="note">кг/м³ при ≈ 12 % влажности · ориентировочные значения, сверяйте с учебником. На модели справа — поперечный срез: тёмное ядро, заболонь, годичные слои и сердцевинные лучи.</p>`},
+{c:[14,0,30,0],a:'#3dffd0',h:`<p class="k">06 · Итог</p><h2>Что <em>запомнить</em></h2>`+F([['1 · Родство','орех и лапина — Ореховые; парротия — Гамамелисовые, сходство внешнее'],['2 · Лапина','голые почки и крылатые орешки в висячих кистях'],['3 · Парротия','цветёт зимой, кора пёстрая, древесина тонет в воде'],['4 · Гиркан','Гирканские леса — объект Всемирного наследия ЮНЕСКО']])+`<p class="lead" style="margin-top:4vh">Спасибо за внимание. <em style="color:var(--a);font-family:'Playfair Display',serif;font-size:1.3em">Вопросы?</em></p>`}
+];
+
+/* ---------- DOM ---------- */
+const deck=document.getElementById('deck'),dots=document.getElementById('dots');
+D.forEach((d,i)=>{const s=document.createElement('section');s.className='s '+(d.cls||'');s.innerHTML=d.h;deck.appendChild(s);const b=document.createElement('b');b.onclick=()=>go(i);dots.appendChild(b)});
+let cur=0;
+function go(n){cur=Math.max(0,Math.min(D.length-1,n));[...deck.children].forEach((e,i)=>e.classList.toggle('on',i===cur));[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===cur));
+document.documentElement.style.setProperty('--a',D[cur].a);document.body.classList.toggle('dim',!!D[cur].dim);
+document.getElementById('cnt').textContent=String(cur+1).padStart(2,'0')+' / '+String(D.length).padStart(2,'0');history.replaceState(null,'','#'+(cur+1))}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key==='Home')go(0);if(e.key==='End')go(D.length-1);if(e.key==='f'||e.key==='F')document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()});
+let wl=0;addEventListener('wheel',e=>{if(Date.now()-wl<700)return;wl=Date.now();go(cur+(e.deltaY>0?1:-1))});
+let tx=0;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1))});
+go((parseInt(location.hash.slice(1))||1)-1);
+
+/* ---------- 3D ---------- */
+const cv=document.getElementById('cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,200);S.fog=new THREE.FogExp2(0x0b0716,.018);
+S.add(new THREE.AmbientLight(0x9a88ff,.7));
+const L1=new THREE.PointLight(0xff8a3d,2.6,90),L2=new THREE.PointLight(0x3dffd0,1.8,90),L3=new THREE.DirectionalLight(0xffffff,.6);S.add(L1,L2,L3);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7},o));
+function wr(g,amp,f){const p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const l=v.length();v.normalize();const d=1+amp*Math.sin(v.x*f)*Math.sin(v.y*f*1.1)*Math.sin(v.z*f*.9+1);p.setXYZ(i,v.x*l*d,v.y*l*d,v.z*l*d)}g.computeVertexNormals();return g}
+
+// частицы-споры
+{const n=900,p=new Float32Array(n*3),c=new Float32Array(n*3),pal=['#ff8a3d','#c6ff3a','#ff3d8b','#3dffd0','#b78cff'];
+for(let i=0;i<n;i++){p.set([Math.random()*70-12,Math.random()*18-9,Math.random()*30-18],i*3);const k=new THREE.Color(pal[i%5]);c.set([k.r,k.g,k.b],i*3)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+var dust=new THREE.Points(g,new THREE.PointsMaterial({size:.07,vertexColors:true,transparent:true,opacity:.7,depthWrite:false,blending:THREE.AdditiveBlending}));S.add(dust)}
+
+// 1 · ГРЕЦКИЙ ОРЕХ (две половинки скорлупы + ядро)
+const W=new THREE.Group(),halves=[];
+{const sh=(a)=>{const g=wr(new THREE.SphereGeometry(1.5,72,56,a,Math.PI),.07,7);const m=new THREE.Mesh(g,M(0xb07a4a,{side:2,roughness:.55}));m.scale.set(1,1.12,.95);W.add(m);halves.push(m)};sh(0);sh(Math.PI);
+const k=new THREE.Mesh(wr(new THREE.IcosahedronGeometry(1.15,6),.13,9),M(0xf3dca8,{roughness:.5,emissive:0x3a2208}));k.scale.set(1,1,.85);W.add(k)}
+
+// 2 · ЛАПИНА (кисти крылатых орешков + сложный лист)
+const T=new THREE.Group();T.position.x=14;
+{const wm=M(0xc6ff3a,{roughness:.45,side:2,transparent:true,opacity:.88,emissive:0x1d3300}),nm=M(0x6fa82a);
+[[-1.2,0],[.2,1],[1.6,2]].forEach(([x,k])=>{const pts=[];for(let i=0;i<=6;i++)pts.push(new THREE.Vector3(x+Math.sin(i*.9+k)*.25,2.8-i*.72,Math.cos(i*.7+k)*.25));
+const cu=new THREE.CatmullRomCurve3(pts);T.add(new THREE.Mesh(new THREE.TubeGeometry(cu,40,.03,6),M(0x5a7d2a)));
+for(let i=1;i<=44;i++){const g=new THREE.Group();g.position.copy(cu.getPoint(i/46));g.rotation.y=i*2.4;g.add(new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),nm));
+[1,-1].forEach(s=>{const w=new THREE.Mesh(new THREE.CircleGeometry(.21,14),wm);w.scale.y=1.1;w.position.x=s*.2;w.rotation.y=s*.9;g.add(w)});T.add(g)}});
+const L=new THREE.Group();L.position.set(-3.6,-2.4,0);L.rotation.z=.35;
+for(let i=0;i<9;i++)[1,-1].forEach(s=>{const m=new THREE.Mesh(new THREE.CircleGeometry(.5,16),M(0x2f9a55,{side:2,roughness:.55}));m.scale.y=.4;m.position.set(i*.4,s*.3,0);m.rotation.z=s*.55;L.add(m)});
+L.add(new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,3.8,6).rotateZ(Math.PI/2).translate(1.6,0,0),M(0x4a7a2a)));T.add(L)}
+
+// 3 · ПАРРОТИЯ (пёстрая кора + багряная крона)
+const P=new THREE.Group();P.position.x=28;
+{const g=new THREE.CylinderGeometry(.16,.34,3.4,14,24,true),p=g.attributes.position,col=[];
+for(let i=0;i<p.count;i++){const y=p.getY(i);p.setX(i,p.getX(i)+Math.sin(y*1.6)*.22+Math.sin(y*4)*.05);p.setZ(i,p.getZ(i)+Math.cos(y*1.3)*.1);
+const n=Math.sin(p.getX(i)*17+y*9)*Math.cos(p.getZ(i)*15-y*7),c=new THREE.Color(n>.35?0xe9a9b8:n>-.2?0x9a9486:0x5f7a5a);col.push(c.r,c.g,c.b)}
+g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
+const t=new THREE.Mesh(g,M(0xffffff,{vertexColors:true,roughness:.9}));t.position.y=-1.5;P.add(t);
+for(let i=0;i<7;i++){const a=i*.9,dx=Math.cos(a)*1.5,dz=Math.sin(a)*1.5;P.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0,.1,0),new THREE.Vector3(dx*.5,.9,dz*.5),new THREE.Vector3(dx,1.9,dz)]),12,.05,6),M(0x7a6a62)))}
+const lg=new THREE.CircleGeometry(.27,5).scale(.7,1.2,1),N=380,im=new THREE.InstancedMesh(lg,M(0xffffff,{side:2,roughness:.55,emissive:0x1a0010}),N),o=new THREE.Object3D(),st=['#ffd23d','#ff7a2d','#e0245e','#7a2dd0'].map(c=>new THREE.Color(c)),cc=new THREE.Color();
+for(let i=0;i<N;i++){const u=Math.random()*6.28,v=Math.acos(2*Math.random()-1),r=Math.cbrt(Math.random());o.position.set(Math.sin(v)*Math.cos(u)*2.5*r,.9+1.6+Math.cos(v)*1.7*r,Math.sin(v)*Math.sin(u)*2.5*r);o.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);o.updateMatrix();im.setMatrixAt(i,o.matrix);
+const f=Math.min(2.999,Math.random()*3);cc.copy(st[f|0]).lerp(st[(f|0)+1],f%1);im.setColorAt(i,cc)}
+P.add(im);window.crown=im}
+
+// 4 · ПОПЕРЕЧНЫЙ СРЕЗ
+const Dk=new THREE.Group();Dk.position.x=42;
+{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+x.fillStyle='#d8aa72';x.fillRect(0,0,512,512);x.beginPath();x.arc(256,256,250,0,7);x.fillStyle='#e6c08a';x.fill();x.beginPath();x.arc(256,256,138,0,7);x.fillStyle='#6b3f2a';x.fill();
+for(let r=250;r>6;r-=3+Math.random()*5){x.beginPath();x.arc(256+(250-r)*.04,256,r,0,7);x.strokeStyle=`hsl(${24+Math.random()*10},${45+Math.random()*20}%,${r<138?20:r<190?32:48}%)`;x.lineWidth=1+Math.random()*2.5;x.stroke()}
+x.strokeStyle='rgba(50,20,8,.22)';for(let i=0;i<80;i++){const a=Math.random()*6.28;x.beginPath();x.moveTo(256,256);x.lineTo(256+Math.cos(a)*250,256+Math.sin(a)*250);x.stroke()}
+const tx=new THREE.CanvasTexture(c),cap=M(0xffffff,{map:tx,roughness:.8}),d=new THREE.Mesh(new THREE.CylinderGeometry(2.3,2.3,.55,96),[M(0x4a2c1a,{roughness:1}),cap,cap]);d.rotation.x=Math.PI/2;Dk.add(d)}
+S.add(W,T,P,Dk);
+
+/* ---------- цикл ---------- */
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+function rs(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',rs);rs();
+const tc=new THREE.Color();
+function frame(t){requestAnimationFrame(frame);
+const [x,off,dist,y]=D[cur].c,narrow=innerWidth<800?0:1,tx=x-off*narrow*dist/10*1.0,k=.05;
+C.position.x+=(tx-C.position.x)*k;C.position.y+=(y-C.position.y)*k;C.position.z+=(dist-C.position.z)*k;C.lookAt(C.position.x,C.position.y,0);
+L1.position.set(C.position.x+5,C.position.y+6,8);L2.position.set(C.position.x-6,C.position.y-3,6);L3.position.set(C.position.x,C.position.y+8,10);
+L1.color.lerp(tc.set(D[cur].a),.05);
+W.rotation.y=t*.0005+mx*.9;W.rotation.x=my*.4;const g=.45+.18*Math.sin(t*.0012);halves[0].position.z=-g;halves[1].position.z=g;
+T.rotation.y=Math.sin(t*.0005)*.5+mx*.6;T.children.forEach((c,i)=>{if(c.isGroup&&c!==T.children[T.children.length-1])c.rotation.z=Math.sin(t*.002+i)*.05});
+P.rotation.y=t*.0002+mx*.7;crown.rotation.y=Math.sin(t*.0007)*.03;
+Dk.rotation.y=Math.sin(t*.0006)*.45+mx*.5;Dk.rotation.x=my*.3;
+dust.rotation.z=t*.00002;dust.position.x=C.position.x*.6;
+R.render(S,C)}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
